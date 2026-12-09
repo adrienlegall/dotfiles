@@ -7,6 +7,7 @@ Portable terminal configuration for WSL with Homebrew:
 - Neovim
 - Bat
 - Git defaults and aliases
+- OpenCode preferences and Ponytail
 
 ## Install
 
@@ -17,5 +18,5 @@ git clone https://github.com/adrienlegall/dotfiles.git ~/dotfiles
 
 The installer backs up existing `~/.config/fish`, `~/.config/nvim`,
 `~/.config/zellij/config.kdl`, `~/.config/starship.toml`, and `~/.gitconfig`
-files with a `.old` suffix.
+files with a `.old` suffix. It also links the OpenCode configuration files.
 It does not change the default login shell.

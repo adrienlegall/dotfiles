@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "theme": {
+    "name": "catppuccin-frappe-latte",
+    "mode": "dark"
+  },
+  "diffs": {
+    "wrap": "word"
+  },
+  "session": {
+    "sidebar": "auto",
+    "scrollbar": false,
+    "thinking": "hide"
+  },
+  "animations": true,
+  "keybinds": {
+    "agent.cycle": "tab"
+  },
+  "tabs": {
+    "scope": "cwd",
+    "mode": "off",
+    "layout": "horizontal",
+    "indicators": "status"
+  }
+}
