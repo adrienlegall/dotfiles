@@ -3,8 +3,12 @@ set -euo pipefail
 
 repo="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
-sudo apt update
-sudo apt install -y bat fish fzf git neovim ripgrep zellij zoxide
+if ! command -v brew >/dev/null 2>&1; then
+    echo "Homebrew is required: https://brew.sh" >&2
+    exit 1
+fi
+
+brew install bat fish fzf git neovim ripgrep starship zellij zoxide
 
 mkdir -p "$HOME/.config" "$HOME/.config/zellij"
 
