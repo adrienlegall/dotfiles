@@ -1,36 +1,26 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 
-install() {
-    if [ -x "$(command -v apt-get)" ]; then
-        sudo apt-get install "$1" -y
-    elif [ -x "$(command -v pacman)" ]; then
-        sudo pacman -S "$1"
-    elif [ -x "$(command -v brew)" ]; then
-        brew -S "$1"
-    else
-        echo "You don't appear to be using a package manager I know of, please install $1 manually"
+repo="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+
+sudo apt update
+sudo apt install -y bat fish fzf git neovim ripgrep zellij zoxide
+
+mkdir -p "$HOME/.config" "$HOME/.config/zellij"
+
+link_config() {
+    local source="$1" target="$2"
+    if [[ -e "$target" && ! -L "$target" ]]; then
+        mv "$target" "$target.old"
     fi
+    ln -sfn "$source" "$target"
 }
 
-install zsh
-install tmux
-install nvim
-install zoxide
+link_config "$repo/fish" "$HOME/.config/fish"
+link_config "$repo/nvim" "$HOME/.config/nvim"
+link_config "$repo/zellij/config.kdl" "$HOME/.config/zellij/config.kdl"
+link_config "$repo/starship.toml" "$HOME/.config/starship.toml"
+link_config "$repo/gitconfig" "$HOME/.gitconfig"
 
-chsh -s "$(command -v zsh)"
-
-if [[ -f ~/.zshrc ]]; then
-    mv ~/.zshrc ~/.zshrc.old
-fi
-if [[ -f ~/.tmux.conf ]]; then
-    mv ~/.tmux.conf ~/.tmux.conf.old
-fi
-# if [[ -f ~/.vimrc ]]; then
-#     mv ~/.vimrc ~/.vimrc.old
-# fi
-
-echo "source $HOME/dotfiles/zsh/zshrc.sh" > ~/.zshrc
-echo "source-file $HOME/dotfiles/tmux/tmux.conf" > ~/.tmux.conf
-# echo "so $HOME/dotfiles/vim/vimrc.vim" > ~/.vimrc
-
-ln -sf $HOME/dotfiles/nvim $HOME/.config/nvim
+echo "Installed terminal configuration from $repo."
+echo "Start Fish with: fish"
